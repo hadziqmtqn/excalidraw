@@ -35,8 +35,8 @@ model ExcalidrawFile {
   id          String   @id @default(cuid())
   title       String
   description String?
-  data        Json     // Excalidraw JSON data
-  thumbnail   String?  // Base64 thumbnail
+  data        String   // JSON data
+  thumbnail   String?
   isPublic    Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

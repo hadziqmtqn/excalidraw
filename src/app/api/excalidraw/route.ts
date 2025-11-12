@@ -9,11 +9,17 @@ export async function GET() {
       }
     });
 
-    return NextResponse.json(files);
+    // Parse JSON data for each file
+    const filesWithParsedData = files.map(file => ({
+      ...file,
+      data: JSON.parse(file.data)
+    }));
+
+    return NextResponse.json(filesWithParsedData);
   } catch (error) {
-    console.error('Error fetching excalidraw files:', error);
+    console.error('Error fetching files:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch files' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
@@ -22,30 +28,58 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { title, description, data, thumbnail, isPublic } = body;
+    const { title, description, data, isPublic } = body;
 
-    if (!title || !data) {
+    if (!title) {
       return NextResponse.json(
-        { error: 'Title and data are required' },
+        { error: 'Title is required' },
         { status: 400 }
       );
     }
+
+    // Ensure proper default data structure
+    const defaultData = data || {
+      elements: [],
+      appState: {
+        collaborators: [],
+        currentItemStrokeColor: "#000000",
+        currentItemBackgroundColor: "transparent",
+        currentItemFillStyle: "solid",
+        currentItemStrokeWidth: 1,
+        currentItemStrokeStyle: "solid",
+        currentItemRoughness: 0,
+        currentItemOpacity: 100,
+        viewBackgroundColor: "#ffffff",
+        gridSize: null,
+        zoom: { value: 1 },
+        scrollX: 0,
+        scrollY: 0,
+      },
+      files: {},
+      appStateVersion: 1
+    };
 
     const newFile = await db.excalidrawFile.create({
       data: {
         title,
         description: description || null,
-        data,
-        thumbnail: thumbnail || null,
-        isPublic: isPublic || false
-      }
+        data: JSON.stringify(defaultData),
+        thumbnail: null,
+        isPublic: isPublic || false,
+      },
     });
 
-    return NextResponse.json(newFile, { status: 201 });
+    // Parse data for response
+    const responseFile = {
+      ...newFile,
+      data: JSON.parse(newFile.data)
+    };
+
+    return NextResponse.json(responseFile, { status: 201 });
   } catch (error) {
-    console.error('Error creating excalidraw file:', error);
+    console.error('Error creating file:', error);
     return NextResponse.json(
-      { error: 'Failed to create file' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }

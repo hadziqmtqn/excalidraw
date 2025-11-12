@@ -119,32 +119,564 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  /* Reset untuk Excalidraw */
+  .excalidraw * {
+    box-sizing: border-box !important;
+  }
+  
+  /* Fix untuk z-index global */
+  .excalidraw,
+  .excalidraw * {
+    z-index: auto !important;
+  }
+  
+  /* Fix untuk positioning */
+  .excalidraw__app {
+    position: relative !important;
+  }
+  
+  /* Reset untuk semua elemen Excalidraw */
+  .excalidraw [class*="excalidraw__"] {
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+  }
 }
 
-/* Excalidraw specific styles */
+/* Custom Excalidraw styling */
 @layer components {
-  .excalidraw-container {
-    @apply w-full h-full;
-  }
-  
-  .excalidraw__canvas {
-    @apply w-full h-full;
-  }
-  
-  /* Ensure Excalidraw elements are visible */
-  [data-testid="excalidraw"] {
-    @apply w-full h-full visible;
-    min-height: 400px;
-  }
-  
-  /* Override any conflicting styles */
+  /* Main container */
   .excalidraw {
-    @apply w-full h-full;
-    min-height: 400px;
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    background: transparent !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
   
-  /* Ensure toolbar and other UI elements are visible */
-  .excalidraw__ui-wrapper {
-    @apply visible;
+  /* Canvas area */
+  .excalidraw__canvas {
+    background: hsl(var(--background)) !important;
+    position: relative !important;
+  }
+  
+  /* Toolbar */
+  .excalidraw__toolbar {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    backdrop-filter: blur(8px) !important;
+    position: relative !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.5rem !important;
+    gap: 0.25rem !important;
+  }
+  
+  /* Tool buttons */
+  .excalidraw__tool {
+    background: transparent !important;
+    border: none !important;
+    padding: 0.5rem !important;
+    border-radius: 0.375rem !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .excalidraw__tool:hover {
+    background: hsl(var(--accent)) !important;
+  }
+  
+  .excalidraw__tool--selected {
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  
+  .excalidraw__tool-icon {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    display: block !important;
+  }
+  
+  /* Layer UI */
+  .excalidraw__layer-ui {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    position: absolute !important;
+    top: 4rem !important;
+    right: 1rem !important;
+    width: 20rem !important;
+    max-height: calc(100vh - 6rem) !important;
+    overflow-y: auto !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+    z-index: 5 !important;
+  }
+  
+  /* Layer items */
+  .excalidraw__layer-list {
+    padding: 0.5rem !important;
+  }
+  
+  .excalidraw__layer {
+    padding: 0.5rem !important;
+    border-radius: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  
+  .excalidraw__layer:hover {
+    background: hsl(var(--accent)) !important;
+  }
+  
+  .excalidraw__layer--selected {
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  
+  /* Properties panel */
+  .excalidraw__property-panel {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    position: absolute !important;
+    top: 4rem !important;
+    left: 1rem !important;
+    width: 16rem !important;
+    max-height: calc(100vh - 6rem) !important;
+    overflow-y: auto !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+    z-index: 5 !important;
+    padding: 1rem !important;
+  }
+  
+  /* Dialogs */
+  .excalidraw__dialog {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important;
+    z-index: 50 !important;
+    padding: 1.5rem !important;
+  }
+  
+  .excalidraw__dialog-title {
+    color: hsl(var(--foreground)) !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Buttons */
+  .excalidraw__button {
+    background: hsl(var(--secondary)) !important;
+    color: hsl(var(--secondary-foreground)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.375rem !important;
+    cursor: pointer !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .excalidraw__button:hover {
+    background: hsl(var(--accent)) !important;
+  }
+  
+  /* Inputs */
+  .excalidraw__input {
+    background: hsl(var(--background)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    color: hsl(var(--foreground)) !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 0.375rem !important;
+    font-size: 0.875rem !important;
+    width: 100% !important;
+  }
+  
+  .excalidraw__input:focus {
+    outline: 2px solid hsl(var(--ring)) !important;
+    outline-offset: 2px !important;
+  }
+  
+  /* Context menu */
+  .excalidraw__context-menu {
+    background: hsl(var(--popover)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+    z-index: 100 !important;
+    padding: 0.25rem !important;
+    min-width: 12rem !important;
+  }
+  
+  .excalidraw__context-menu-item {
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 0.25rem !important;
+    cursor: pointer !important;
+    color: hsl(var(--popover-foreground)) !important;
+    font-size: 0.875rem !important;
+  }
+  
+  .excalidraw__context-menu-item:hover {
+    background: hsl(var(--accent)) !important;
+  }
+  
+  /* Tooltip */
+  .excalidraw__tooltip {
+    background: hsl(var(--popover)) !important;
+    color: hsl(var(--popover-foreground)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.375rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    z-index: 1000 !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+  }
+  
+  /* Main app container */
+  .excalidraw__app {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    position: relative !important;
+  }
+  
+  .excalidraw__main {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+  }
+  
+  .excalidraw__canvas-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+  }
+  
+  /* Scrollbar styling */
+  .excalidraw__layer-ui::-webkit-scrollbar {
+    width: 6px !important;
+  }
+  
+  .excalidraw__layer-ui::-webkit-scrollbar-track {
+    background: hsl(var(--muted)) !important;
+    border-radius: 3px !important;
+  }
+  
+  .excalidraw__layer-ui::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground)) !important;
+    border-radius: 3px !important;
+  }
+  
+  .excalidraw__property-panel::-webkit-scrollbar {
+    width: 6px !important;
+  }
+  
+  .excalidraw__property-panel::-webkit-scrollbar-track {
+    background: hsl(var(--muted)) !important;
+    border-radius: 3px !important;
+  }
+  
+  .excalidraw__property-panel::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground)) !important;
+    border-radius: 3px !important;
+  }
+  
+  /* Shape library fixes */
+  .excalidraw__shape-library {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+    z-index: 20 !important;
+    padding: 1rem !important;
+    max-width: 20rem !important;
+    max-height: calc(100vh - 8rem) !important;
+    overflow-y: auto !important;
+  }
+  
+  .excalidraw__shape-library-title {
+    color: hsl(var(--foreground)) !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
+  }
+  
+  .excalidraw__shape-library-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)) !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem !important;
+  }
+  
+  .excalidraw__shape-library-item {
+    background: hsl(var(--background)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.375rem !important;
+    padding: 0.75rem !important;
+    cursor: pointer !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    min-height: 60px !important;
+  }
+  
+  .excalidraw__shape-library-item:hover {
+    background: hsl(var(--accent)) !important;
+    border-color: hsl(var(--primary)) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px -2px rgb(0 0 0 / 0.1) !important;
+  }
+  
+  .excalidraw__shape-library-item--selected {
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    border-color: hsl(var(--primary)) !important;
+  }
+  
+  .excalidraw__shape-library-item-icon {
+    width: 2rem !important;
+    height: 2rem !important;
+    display: block !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  .excalidraw__shape-library-item-label {
+    font-size: 0.75rem !important;
+    color: hsl(var(--muted-foreground)) !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Shape styling untuk consistency */
+  .excalidraw__shape {
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    fill: hsl(var(--background)) !important;
+  }
+  
+  .excalidraw__shape--filled {
+    fill: hsl(var(--foreground)) !important;
+  }
+  
+  /* Arrow shapes */
+  .excalidraw__shape-arrow {
+    stroke: hsl(var(--foreground)) !important;
+    fill: none !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Line shapes */
+  .excalidraw__shape-line {
+    stroke: hsl(var(--foreground)) !important;
+    fill: none !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Rectangle shapes */
+  .excalidraw__shape-rectangle {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    rx: 0.25rem !important;
+  }
+  
+  .excalidraw__shape-rectangle--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    rx: 0.25rem !important;
+  }
+  
+  /* Circle shapes */
+  .excalidraw__shape-circle {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+  }
+  
+  .excalidraw__shape-circle--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+  }
+  
+  /* Triangle shapes */
+  .excalidraw__shape-triangle {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-triangle--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Diamond shapes */
+  .excalidraw__shape-diamond {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-diamond--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Star shapes */
+  .excalidraw__shape-star {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-star--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Hexagon shapes */
+  .excalidraw__shape-hexagon {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-hexagon--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Cloud shapes */
+  .excalidraw__shape-cloud {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-cloud--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Heart shapes */
+  .excalidraw__shape-heart {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-heart--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Speech bubble shapes */
+  .excalidraw__shape-bubble {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-bubble--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Ellipse shapes */
+  .excalidraw__shape-ellipse {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+  }
+  
+  .excalidraw__shape-ellipse--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+  }
+  
+  /* Pentagon shapes */
+  .excalidraw__shape-pentagon {
+    fill: hsl(var(--background)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  .excalidraw__shape-pentagon--filled {
+    fill: hsl(var(--foreground)) !important;
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2 !important;
+    stroke-linejoin: round !important;
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .excalidraw__toolbar {
+      padding: 0.25rem 0.5rem !important;
+      gap: 0.125rem !important;
+    }
+    
+    .excalidraw__tool {
+      padding: 0.375rem !important;
+    }
+    
+    .excalidraw__tool-icon {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+    
+    .excalidraw__layer-ui {
+      width: 16rem !important;
+      right: 0.5rem !important;
+      top: 3.5rem !important;
+    }
+    
+    .excalidraw__property-panel {
+      width: 14rem !important;
+      left: 0.5rem !important;
+      top: 3.5rem !important;
+    }
   }
 }

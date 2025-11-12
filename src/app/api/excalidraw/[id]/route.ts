@@ -7,21 +7,24 @@ export async function GET(
 ) {
   try {
     const file = await db.excalidrawFile.findUnique({
-      where: { id: params.id }
+      where: { id: params.id },
     });
 
     if (!file) {
-      return NextResponse.json(
-        { error: 'File not found' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'File not found' }, { status: 404 });
     }
 
-    return NextResponse.json(file);
+    // Parse JSON data for response
+    const responseFile = {
+      ...file,
+      data: JSON.parse(file.data)
+    };
+
+    return NextResponse.json(responseFile);
   } catch (error) {
-    console.error('Error fetching excalidraw file:', error);
+    console.error('Error fetching file:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch file' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
@@ -33,24 +36,26 @@ export async function PUT(
 ) {
   try {
     const body = await request.json();
-    const { title, description, data, thumbnail, isPublic } = body;
-
+    
     const updatedFile = await db.excalidrawFile.update({
       where: { id: params.id },
       data: {
-        ...(title !== undefined && { title }),
-        ...(description !== undefined && { description }),
-        ...(data !== undefined && { data }),
-        ...(thumbnail !== undefined && { thumbnail }),
-        ...(isPublic !== undefined && { isPublic })
-      }
+        data: JSON.stringify(body.data),
+        updatedAt: new Date(),
+      },
     });
 
-    return NextResponse.json(updatedFile);
+    // Parse data for response
+    const responseFile = {
+      ...updatedFile,
+      data: JSON.parse(updatedFile.data)
+    };
+
+    return NextResponse.json(responseFile);
   } catch (error) {
-    console.error('Error updating excalidraw file:', error);
+    console.error('Error updating file:', error);
     return NextResponse.json(
-      { error: 'Failed to update file' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
@@ -62,14 +67,14 @@ export async function DELETE(
 ) {
   try {
     await db.excalidrawFile.delete({
-      where: { id: params.id }
+      where: { id: params.id },
     });
 
-    return NextResponse.json({ message: 'File deleted successfully' });
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting excalidraw file:', error);
+    console.error('Error deleting file:', error);
     return NextResponse.json(
-      { error: 'Failed to delete file' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }

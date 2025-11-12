@@ -64,7 +64,26 @@ export default function Home() {
         body: JSON.stringify({
           title: newFileTitle,
           description: newFileDescription,
-          data: { elements: [], appState: {}, files: {} },
+          data: { 
+            elements: [], 
+            appState: {
+              collaborators: [],
+              currentItemStrokeColor: "#000000",
+              currentItemBackgroundColor: "transparent",
+              currentItemFillStyle: "solid",
+              currentItemStrokeWidth: 1,
+              currentItemStrokeStyle: "solid",
+              currentItemRoughness: 0,
+              currentItemOpacity: 100,
+              viewBackgroundColor: "#ffffff",
+              gridSize: null,
+              zoom: { value: 1 },
+              scrollX: 0,
+              scrollY: 0,
+            }, 
+            files: {},
+            appStateVersion: 1
+          },
           isPublic: false
         }),
       });
@@ -130,6 +149,9 @@ export default function Home() {
             <span className="flex items-center gap-1">
               <Keyboard className="w-4 h-4" />
               Ctrl+E untuk export
+            </span>
+            <span className="flex items-center gap-1">
+              💾 Auto-save 3 detik
             </span>
           </div>
         </div>
